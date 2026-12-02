@@ -1,10 +1,22 @@
-import fs from 'fs';
+import fs from "fs";
 
-const FILEPATH = './src/static/';
+const FILEPATH = "./src/static/";
 
-export function fileReader(name: string, encoding: BufferEncoding, splitString?: string): string[]{
-  if (!splitString)
-    return fs.readFileSync(FILEPATH + name, { encoding: encoding }).split('\r\n')
+export function fileSplitRead(
+  name: string,
+  encoding: BufferEncoding,
+  splitString?: string,
+): string[] {
+  if (splitString === undefined)
+    return fs
+      .readFileSync(FILEPATH + name, { encoding })
+      .split("\r\n");
 
-  return fs.readFileSync(FILEPATH + name, { encoding: encoding }).split(splitString)
+  return fs
+    .readFileSync(FILEPATH + name, { encoding })
+    .split(splitString);
+}
+
+export function fileRead(name: string, encoding: BufferEncoding) {
+  return fs.readFileSync(FILEPATH + name, { encoding })
 }

@@ -1,11 +1,10 @@
-import { fileReader } from "./lib/util";
+import { fileSplitRead } from "./lib/util";
 
 export default class DAY1 {
   private map: Map<number, number>;
   constructor() {
     this.map = new Map();
-
-    const input = fileReader("day1.txt", "utf-8").map((n) => Number(n));
+    const input = fileSplitRead("day1.txt", "utf-8").map((n) => Number(n));
 
     for (let num of input) {
       const count = this.map.get(num);

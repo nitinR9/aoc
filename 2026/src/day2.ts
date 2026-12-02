@@ -1,0 +1,52 @@
+import { fileRead, fileSplitRead } from "./lib/util";
+
+type Waypoint = "r" | "o" | "y" | "g" | "b" | "v";
+
+export default class DAY2 {
+  private program;
+  private waypoints;
+  constructor() {
+    this.program = fileRead("day2.txt", "utf-8");
+    this.waypoints = "roygbv".repeat(10000);
+  }
+
+  private part1() {
+    let ans = 0,
+      curr = 0;
+    for (let char of this.program) {
+      do {
+        curr++;
+        ans++;
+      } while (char !== this.waypoints[curr]);
+    }
+    console.log("Part1:", ans);
+  }
+
+  private part2() {
+    let ans = 0, curr = 0
+    const priority: Record<Waypoint, number> = {
+      r: 0,
+      o: 5,
+      y: 4,
+      g: 3,
+      b: 2,
+      v: 1,
+    };
+    const input = this.program.split('') as Waypoint[]; 
+    this.program = input.toSorted((a, b) => priority[a] - priority[b]).join('') as Waypoint;
+    for (let char of this.program) {
+      do {
+        curr++;
+        ans++;
+      } while (char !== this.waypoints[curr]);
+    }
+    console.log("Part2:", ans);
+  }
+
+  run() {
+    console.time(this.constructor.name);
+    this.part1();
+    this.part2();
+    console.timeEnd(this.constructor.name);
+  }
+}
