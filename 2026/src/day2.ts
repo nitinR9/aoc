@@ -5,14 +5,22 @@ type Waypoint = "r" | "o" | "y" | "g" | "b" | "v";
 export default class DAY2 {
   private program;
   private waypoints;
+  private priority: Record<Waypoint, number> = {
+    r: 0,
+    o: 5,
+    y: 4,
+    g: 3,
+    b: 2,
+    v: 1,
+  };
   constructor() {
     this.program = fileRead("day2.txt", "utf-8");
     this.waypoints = "roygbv".repeat(10000);
   }
 
   private part1() {
-    let ans = 0,
-      curr = 0;
+    let ans = 0;
+    let curr = 0;
     for (let char of this.program) {
       do {
         curr++;
@@ -23,17 +31,12 @@ export default class DAY2 {
   }
 
   private part2() {
-    let ans = 0, curr = 0
-    const priority: Record<Waypoint, number> = {
-      r: 0,
-      o: 5,
-      y: 4,
-      g: 3,
-      b: 2,
-      v: 1,
-    };
-    const input = this.program.split('') as Waypoint[]; 
-    this.program = input.toSorted((a, b) => priority[a] - priority[b]).join('') as Waypoint;
+    let ans = 0;
+    let curr = 0;
+    const input = this.program.split("") as Waypoint[];
+    this.program = input
+      .toSorted((a, b) => this.priority[a] - this.priority[b])
+      .join("");
     for (let char of this.program) {
       do {
         curr++;
