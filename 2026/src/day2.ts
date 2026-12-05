@@ -1,6 +1,5 @@
 import { fileRead, fileSplitRead } from "./lib/util";
-
-type Waypoint = "r" | "o" | "y" | "g" | "b" | "v";
+import type { Color as Waypoint } from './lib/types';
 
 export default class DAY2 {
   private program;
